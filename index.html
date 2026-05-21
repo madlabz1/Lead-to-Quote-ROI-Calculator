@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Optimization Meta Tags -->
+    <title>EcoVolt Solar & Roofing - UK Lead-to-Quote ROI Calculator</title>
+    <meta name="description" content="Calculate your custom UK solar array size, 25-year return on investment, and Smart Export Guarantee earnings instantly." />
+    
+    <!-- Outfitters typography loaded dynamically -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body class="min-h-full font-sans antialiased bg-radial from-slate-900 to-slate-950 flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8">
+    
+    <!-- ==================== ON-SCREEN DISPLAY (NO-PRINT) ==================== -->
+    <main class="w-full max-w-4xl mx-auto flex-grow flex flex-col justify-center no-print">
+      
+      <!-- EcoVolt Header and Logo -->
+      <header class="text-center mb-8 animate-fade-in-up">
+        <div class="inline-flex items-center gap-3 mb-2">
+          <!-- Stylized Green/Amber Solar chevron Logo -->
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-eco-emerald to-solar-amber flex items-center justify-center shadow-lg shadow-eco-emerald/20">
+            <svg class="w-7 h-7 text-slate-950 font-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-3xl font-extrabold font-display tracking-tight text-white">
+              EcoVolt<span class="text-solar-amber">Solar</span>
+            </h1>
+            <p class="text-xs font-semibold uppercase tracking-widest text-eco-emerald">Solar & Roofing Experts</p>
+          </div>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md mx-auto">Get an instant, customized solar system appraisal and 25-year financial ROI quote for your home.</p>
+      </header>
+
+      <!-- Glassmorphism Multi-step card -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden transition-all duration-300">
+        
+        <!-- STEP INDICATOR BAR -->
+        <nav aria-label="Progress Tracker" class="mb-10 max-w-lg mx-auto">
+          <ol class="flex items-center justify-between w-full relative">
+            <!-- Connecting bar line -->
+            <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-slate-800 -z-10"></div>
+            
+            <!-- Step 1 -->
+            <li class="flex flex-col items-center gap-2">
+              <span id="step-indicator-1" class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all duration-300 bg-solar-amber text-slate-950 border-solar-amber">1</span>
+              <span class="text-xs font-medium text-slate-400">Roof Info</span>
+            </li>
+            
+            <!-- Step 2 -->
+            <li class="flex flex-col items-center gap-2">
+              <span id="step-indicator-2" class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all duration-300 bg-slate-800 text-slate-400 border-slate-700">2</span>
+              <span class="text-xs font-medium text-slate-400">Energy Bill</span>
+            </li>
+            
+            <!-- Step 3 -->
+            <li class="flex flex-col items-center gap-2">
+              <span id="step-indicator-3" class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all duration-300 bg-slate-800 text-slate-400 border-slate-700">3</span>
+              <span class="text-xs font-medium text-slate-400">Unlock ROI</span>
+            </li>
+            
+            <!-- Step 4 -->
+            <li class="flex flex-col items-center gap-2">
+              <span id="step-indicator-4" class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all duration-300 bg-slate-800 text-slate-400 border-slate-700">4</span>
+              <span class="text-xs font-medium text-slate-400">Results</span>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- ==================== STEP 1 PANEL ==================== -->
+        <section id="step-panel-1" class="transition-all duration-300">
+          <div class="text-center sm:text-left mb-6">
+            <h2 class="text-2xl font-bold font-display text-white mb-2">Tell us about your property</h2>
+            <p class="text-slate-400 text-sm">We use your roof specifications to calculate the physical space and installation complexity factors.</p>
+          </div>
+          
+          <div class="space-y-6">
+            <!-- Roof size inputs -->
+            <div>
+              <label for="roof-size-input" class="block text-sm font-semibold text-slate-300 mb-2">Available Roof Area (in square meters)</label>
+              <div class="relative rounded-xl shadow-sm">
+                <input 
+                  type="number" 
+                  id="roof-size-input" 
+                  value="50" 
+                  min="5" 
+                  max="1000" 
+                  class="glass-input w-full px-4 py-3 rounded-xl pr-16 text-lg font-semibold"
+                  placeholder="e.g. 50"
+                  aria-describedby="roof-size-helper"
+                />
+                <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
+                  <span class="text-slate-400 font-bold text-sm">m²</span>
+                </div>
+              </div>
+              <p id="roof-size-helper" class="text-xs text-slate-500 mt-2">
+                * Average UK terraced home has ~40m², semi-detached has ~60m², detached houses have 80m²+.
+              </p>
+              <p id="step1-error" class="text-sm font-semibold text-red-500 mt-2 hidden"></p>
+            </div>
+
+            <!-- Roof Material dropdown -->
+            <div>
+              <label for="roof-material-select" class="block text-sm font-semibold text-slate-300 mb-2">Roofing Material Type</label>
+              <select id="roof-material-select" class="glass-input w-full px-4 py-3 rounded-xl text-md cursor-pointer">
+                <option value="asphalt" selected>Standard Roof Tiles / Asphalt Shingles</option>
+                <option value="slate">Traditional Slate / Delicate Clay Tiles</option>
+                <option value="metal">Standing Seam Metal Roof</option>
+              </select>
+              <p class="text-xs text-slate-500 mt-2">
+                * Custom brackets are required for fragile slate or clay tile roofs to ensure slate integrity.
+              </p>
+            </div>
+            
+            <!-- Navigation Button -->
+            <div class="flex justify-end pt-4">
+              <button 
+                type="button" 
+                id="btn-next-1" 
+                class="w-full sm:w-auto bg-gradient-to-r from-solar-amber to-solar-dark-amber text-slate-950 font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-solar-amber/20 hover:scale-[1.02] transition-transform cursor-pointer inline-flex items-center justify-center gap-2"
+              >
+                Next: Energy Details
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 2 PANEL ==================== -->
+        <section id="step-panel-2" class="hidden transition-all duration-300">
+          <div class="text-center sm:text-left mb-6">
+            <h2 class="text-2xl font-bold font-display text-white mb-2">Your electricity usage profile</h2>
+            <p class="text-slate-400 text-sm">We use your utility expenses to calibrate system generation targets and forecast bill savings.</p>
+          </div>
+          
+          <div class="space-y-8">
+            <!-- Range bill slider -->
+            <div class="bg-slate-900/50 p-6 rounded-2xl border border-white/5 text-center">
+              <label for="monthly-bill-slider" class="block text-sm font-semibold text-slate-300 mb-4">Estimated Monthly Electricity Bill</label>
+              
+              <div class="text-5xl font-extrabold text-white tracking-tight mb-6">
+                £<span id="monthly-bill-val">150</span>
+              </div>
+              
+              <input 
+                type="range" 
+                id="monthly-bill-slider" 
+                min="30" 
+                max="500" 
+                step="5" 
+                value="150" 
+                class="w-full cursor-ew-resize mb-2"
+              />
+              <div class="flex justify-between text-xs text-slate-500 font-medium px-1">
+                <span>£30/mo</span>
+                <span>£250/mo</span>
+                <span>£500+/mo</span>
+              </div>
+            </div>
+
+            <!-- UK Context Incentive Callout -->
+            <div class="glass-card rounded-2xl p-4 flex gap-3 items-start">
+              <div class="text-solar-amber p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white mb-0.5">UK Green Energy Incentives Included</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Our calculations automatically incorporate the **0% VAT solar rules** and estimated payments under the **Smart Export Guarantee (SEG)** tariff.
+                </p>
+              </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="flex flex-col sm:flex-row justify-between gap-3 pt-4">
+              <button 
+                type="button" 
+                id="btn-prev-2" 
+                class="w-full sm:w-auto bg-slate-800 text-slate-300 font-semibold px-6 py-3.5 rounded-xl border border-slate-700 hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                Back
+              </button>
+              <button 
+                type="button" 
+                id="btn-next-2" 
+                class="w-full sm:w-auto bg-gradient-to-r from-solar-amber to-solar-dark-amber text-slate-950 font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-solar-amber/20 hover:scale-[1.02] transition-transform cursor-pointer inline-flex items-center justify-center gap-2"
+              >
+                Continue to Unlock Results
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 3 PANEL (GATED LOCKBOX) ==================== -->
+        <section id="step-panel-3" class="hidden transition-all duration-300">
+          <div class="max-w-md mx-auto text-center mb-8">
+            <!-- Security lock visual icon -->
+            <div class="inline-flex w-16 h-16 rounded-full bg-solar-amber/10 text-solar-amber items-center justify-center mb-4 border border-solar-amber/20 animate-pulse">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            
+            <h2 class="text-2xl font-bold font-display text-white mb-2">Custom Solar ROI Forecast Ready!</h2>
+            <p class="text-slate-400 text-sm">
+              We have processed your physical and energy specs. Provide your contact details below to instantly unlock the secure appraisal report, 25-year dashboard, and PDF receipt.
+            </p>
+          </div>
+          
+          <form id="lead-capture-form" class="space-y-4 max-w-md mx-auto">
+            <!-- Full Name -->
+            <div>
+              <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Full Name</label>
+              <input 
+                type="text" 
+                id="lead-name" 
+                required 
+                class="glass-input w-full px-4 py-3 rounded-xl text-md"
+                placeholder="e.g. John Doe"
+              />
+              <p id="name-error" class="text-xs font-semibold text-red-500 mt-1.5 hidden">Please enter your name.</p>
+            </div>
+
+            <!-- Email Address -->
+            <div>
+              <label for="lead-email" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Email Address</label>
+              <input 
+                type="email" 
+                id="lead-email" 
+                required 
+                class="glass-input w-full px-4 py-3 rounded-xl text-md"
+                placeholder="e.g. john@example.co.uk"
+              />
+              <p id="email-error" class="text-xs font-semibold text-red-500 mt-1.5 hidden">Please enter a valid UK email address.</p>
+            </div>
+
+            <!-- UK Phone Number -->
+            <div>
+              <label for="lead-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Phone Number (UK)</label>
+              <input 
+                type="tel" 
+                id="lead-phone" 
+                required 
+                class="glass-input w-full px-4 py-3 rounded-xl text-md"
+                placeholder="e.g. 07123 456789"
+              />
+              <p id="phone-error" class="text-xs font-semibold text-red-500 mt-1.5 hidden">Please enter a valid UK mobile or landline number.</p>
+            </div>
+            
+            <!-- Security validation statement badge -->
+            <div class="flex items-center gap-2 justify-center text-xs text-slate-500 py-2">
+              <svg class="w-4 h-4 text-eco-emerald" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944a11.954 11.954 0 007.834 3.056 12.042 12.042 0 01-1.285 7.028a11.963 11.963 0 01-5.785 5.568 1.99 1.99 0 01-1.528 0 11.963 11.963 0 01-5.785-5.568 12.042 12.042 0 01-1.285-7.028zM10 11a1 1 0 100-2 1 1 0 000 2zm0-4a1 1 0 110-2 1 1 0 010 2z" clip-rule="evenodd"></path>
+              </svg>
+              <span>Secure lead generation. Zero spam. We never share your data.</span>
+            </div>
+
+            <!-- Submit button and Back button -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button 
+                type="button" 
+                id="btn-prev-3" 
+                class="w-full sm:w-auto bg-slate-800 text-slate-300 font-semibold px-6 py-3.5 rounded-xl border border-slate-700 hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                Back
+              </button>
+              <button 
+                type="submit" 
+                class="w-full flex-grow bg-gradient-to-r from-eco-emerald to-eco-dark-emerald text-slate-950 font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-eco-emerald/20 hover:scale-[1.01] transition-transform cursor-pointer inline-flex items-center justify-center gap-2"
+              >
+                <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+                Calculate & Unlock ROI Results
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ==================== STEP 4 PANEL (STUNNING UNLOCKED ROI DASHBOARD) ==================== -->
+        <section id="step-panel-4" class="hidden transition-all duration-300">
+          <div class="text-center sm:text-left mb-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+              <h2 class="text-2xl font-bold font-display text-white mb-1">Your Solar Appraisal Dashboard</h2>
+              <p class="text-slate-400 text-sm">Based on your inputs, here is your customized financial solar appraisal forecast.</p>
+            </div>
+            <!-- Dynamic PDF summary report button -->
+            <button 
+              type="button" 
+              id="btn-print-pdf" 
+              class="w-full sm:w-auto bg-slate-800 text-white border border-slate-700 font-semibold px-5 py-2.5 rounded-xl hover:bg-slate-700 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer text-xs"
+            >
+              <svg class="w-4 h-4 text-solar-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+              </svg>
+              Print Proposal (PDF)
+            </button>
+          </div>
+
+          <!-- DYNAMIC NUMERICAL COUNTERS STATS CARD GRID -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <!-- Stat 1 -->
+            <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-4 text-center">
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Array Capacity</h3>
+              <div id="val-system-size" class="text-2xl font-extrabold text-white tracking-tight">-- kW</div>
+              <p class="text-[10px] text-slate-400 mt-1">Recommended Size</p>
+            </div>
+            
+            <!-- Stat 2 -->
+            <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-4 text-center">
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Total Quote</h3>
+              <div id="val-net-cost" class="text-2xl font-extrabold text-white tracking-tight">£--</div>
+              <p class="text-[10px] text-eco-emerald mt-1 font-semibold">0% Solar VAT Included</p>
+            </div>
+            
+            <!-- Stat 3 -->
+            <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-4 text-center">
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Year 1 Savings</h3>
+              <div id="val-annual-savings" class="text-2xl font-extrabold text-white tracking-tight">£--</div>
+              <p class="text-[10px] text-slate-400 mt-1">Direct Bill + SEG</p>
+            </div>
+            
+            <!-- Stat 4 -->
+            <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-4 text-center">
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Payback Period</h3>
+              <div id="val-payback" class="text-2xl font-extrabold text-white tracking-tight">-- Years</div>
+              <p class="text-[10px] text-slate-400 mt-1">Net Investment Break-even</p>
+            </div>
+          </div>
+
+          <!-- COLUMN LAYOUT FOR CHART AND KEY BREAKDOWNS -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- LEFT AREA: CHART CONTAINER (SPAN-2) -->
+            <div class="md:col-span-2 bg-slate-900/50 border border-white/5 rounded-3xl p-5 flex flex-col justify-between h-[320px]">
+              <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">25-Year Financial ROI Projections</h3>
+              <div class="relative w-full h-[260px]">
+                <canvas id="roi-chart" aria-label="Visual 25-Year Return on investment Forecast Chart"></canvas>
+              </div>
+            </div>
+
+            <!-- RIGHT AREA: GREEN ENERGY METRIC SUMMARY CARDS -->
+            <div class="space-y-4">
+              <!-- Lifetime Value Box -->
+              <div class="bg-eco-emerald/5 border border-eco-emerald/10 rounded-2xl p-5 text-center">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">25-Year Net Benefit</h3>
+                <div id="val-lifetime-savings" class="text-3xl font-black text-eco-emerald tracking-tight">£--</div>
+                <p class="text-[10px] text-slate-400 mt-2">Cumulative cash returns after fully recouping your initial installation investment.</p>
+              </div>
+
+              <!-- Appraisal Technical Specifications -->
+              <div class="bg-slate-900/40 border border-white/5 rounded-2xl p-4">
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">System Specifications</h4>
+                <ul class="space-y-2 text-xs">
+                  <li class="flex justify-between pb-1.5 border-b border-white/5 text-slate-400">
+                    <span>Solar Modules:</span>
+                    <span id="val-grid-panels" class="text-white font-semibold">-- Panels</span>
+                  </li>
+                  <li class="flex justify-between pb-1.5 border-b border-white/5 text-slate-400">
+                    <span>Expected Yield:</span>
+                    <span id="val-grid-gen" class="text-white font-semibold">-- kWh/yr</span>
+                  </li>
+                  <li class="flex justify-between pb-1.5 border-b border-white/5 text-slate-400">
+                    <span>Direct Bill Savings:</span>
+                    <span id="val-grid-savings" class="text-white font-semibold">£--</span>
+                  </li>
+                  <li class="flex justify-between pb-1.5 border-b border-white/5 text-slate-400">
+                    <span>SEG Export Income:</span>
+                    <span id="val-grid-seg" class="text-white font-semibold">£--</span>
+                  </li>
+                  <li class="flex justify-between pb-1.5 border-b border-white/5 text-slate-400">
+                    <span>Government VAT Credit:</span>
+                    <span id="val-grid-vat" class="text-white font-semibold">£--</span>
+                  </li>
+                  <li class="flex justify-between text-slate-400">
+                    <span>Carbon Offsets:</span>
+                    <span id="val-grid-co2" class="text-eco-emerald font-semibold">-- kg/yr</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom controls -->
+          <div class="flex justify-center border-t border-white/5 pt-6">
+            <button 
+              type="button" 
+              id="btn-reset" 
+              class="bg-slate-800 text-slate-300 font-semibold px-6 py-3 rounded-xl border border-slate-700 hover:bg-slate-700 transition-colors inline-flex items-center gap-2 cursor-pointer text-xs"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.22"></path>
+              </svg>
+              Recalculate & Start Over
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Sleek footer -->
+    <footer class="text-center text-xs text-slate-600 mt-8 no-print">
+      <p>&copy; 2026 EcoVolt Solar & Roofing Ltd. All rights reserved. Registered in the UK.</p>
+    </footer>
+
+
+    <!-- ==================== DYNAMIC PRINT-ONLY SUMMARY INVOICE ==================== -->
+    <!-- This section is hidden on screens, but is formatted beautifully when printed or saved as PDF -->
+    <section class="print-only w-full p-8 font-sans">
+      
+      <!-- Print Letterhead -->
+      <header class="flex justify-between items-center pb-6 border-b-2 border-slate-300 mb-8">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">EcoVolt<span class="text-amber-500">Solar</span></h1>
+          <p class="text-[10px] uppercase font-bold tracking-widest text-emerald-600">Solar & Roofing Experts</p>
+          <p class="text-xs text-slate-500">100 Great Portland Street, London, W1W 6QP</p>
+          <p class="text-xs text-slate-500">info@ecovoltsolar.co.uk | www.ecovoltsolar.co.uk</p>
+        </div>
+        <div class="text-right">
+          <h2 class="text-xl font-bold text-slate-800">Energy Appraisal Quote</h2>
+          <p class="text-xs text-slate-500">Quote Reference: <span class="font-semibold text-slate-700">EV-APPRAISAL</span></p>
+          <p class="text-xs text-slate-500">Date: <span id="p-quote-date" class="font-semibold text-slate-700">--</span></p>
+        </div>
+      </header>
+
+      <!-- Customer details & specs -->
+      <div class="grid grid-cols-2 gap-8 mb-8 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div>
+          <h3 class="text-xs uppercase font-extrabold tracking-wider text-slate-500 mb-2">Customer Details</h3>
+          <p class="text-sm font-bold text-slate-800" id="p-client-name">--</p>
+          <p class="text-xs text-slate-600" id="p-client-email">--</p>
+          <p class="text-xs text-slate-600" id="p-client-phone">--</p>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase font-extrabold tracking-wider text-slate-500 mb-2">Appraisal Inputs</h3>
+          <table class="w-full text-xs text-slate-700">
+            <tr>
+              <td class="py-0.5 text-slate-500">Available Roof Area:</td>
+              <td id="p-roof-size" class="font-bold text-right">-- m²</td>
+            </tr>
+            <tr>
+              <td class="py-0.5 text-slate-500">Roofing Material:</td>
+              <td id="p-p-roof-material" class="font-bold text-right"><span id="p-roof-material">--</span></td>
+            </tr>
+            <tr>
+              <td class="py-0.5 text-slate-500">Monthly Bill Spending:</td>
+              <td id="p-bill-input" class="font-bold text-right">£--</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sizing Specs -->
+      <div class="mb-8">
+        <h3 class="text-xs uppercase font-extrabold tracking-wider text-slate-500 mb-3 pb-1 border-b border-slate-200">Technical Sizing Spec</h3>
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div class="border border-slate-200 p-3 rounded-lg">
+            <span class="text-[10px] text-slate-500 block uppercase font-semibold">Recommended Capacity</span>
+            <span id="p-system-kw" class="text-lg font-bold text-slate-800">-- kW</span>
+          </div>
+          <div class="border border-slate-200 p-3 rounded-lg">
+            <span class="text-[10px] text-slate-500 block uppercase font-semibold">Estimated Panels</span>
+            <span id="p-panel-count" class="text-lg font-bold text-slate-800">-- Panels</span>
+          </div>
+          <div class="border border-slate-200 p-3 rounded-lg">
+            <span class="text-[10px] text-slate-500 block uppercase font-semibold">Annual Energy Yield</span>
+            <span id="p-annual-yield" class="text-lg font-bold text-slate-800">-- kWh</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Sizing table -->
+      <div class="mb-8">
+        <h3 class="text-xs uppercase font-extrabold tracking-wider text-slate-500 mb-3 pb-1 border-b border-slate-200">Appraisal Quotation Details</h3>
+        <table class="w-full text-xs border border-slate-200 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 font-bold text-slate-700 text-left border-b border-slate-200">
+              <th class="p-3">Description</th>
+              <th class="p-3 text-right">Standard Pricing</th>
+              <th class="p-3 text-right">Green VAT Sizing</th>
+              <th class="p-3 text-right">Line Net Total</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-600">
+            <tr>
+              <td class="p-3">
+                <span class="font-bold text-slate-800 block">EcoVolt Premium Tier Solar Installation</span>
+                <span class="text-[10px] text-slate-500 block mt-0.5">Includes high efficiency 400W Mono-crystalline panels, hybrid inverter, custom brackets for selected roof material, full mounting service, grid application paperwork, and commissioning testing.</span>
+              </td>
+              <td class="p-3 text-right" id="p-total-cost">£--</td>
+              <td class="p-3 text-right text-emerald-600 font-semibold" id="p-vat-saved">- £--</td>
+              <td class="p-3 text-right font-bold text-slate-800" id="p-net-investment">£--</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ROI projections table -->
+      <div class="mb-8">
+        <h3 class="text-xs uppercase font-extrabold tracking-wider text-slate-500 mb-3 pb-1 border-b border-slate-200">25-Year Performance & ROI Forecast</h3>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="border border-slate-200 rounded-xl p-4">
+            <h4 class="text-xs font-bold text-slate-800 uppercase mb-2">Annual Savings Breakdowns</h4>
+            <table class="w-full text-xs text-slate-700">
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 text-slate-500">First-Year Savings:</td>
+                <td id="p-annual-savings" class="font-bold text-right">£--</td>
+              </tr>
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 text-slate-500">Net Payback Period:</td>
+                <td id="p-payback" class="font-bold text-right">-- Years</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 text-slate-500">25-Year Cumulative Savings:</td>
+                <td id="p-lifetime" class="font-bold text-right text-emerald-600 text-sm">£--</td>
+              </tr>
+            </table>
+          </div>
+          
+          <div class="border border-slate-200 rounded-xl p-4">
+            <h4 class="text-xs font-bold text-slate-800 uppercase mb-2">Green Energy & Tax Credits</h4>
+            <table class="w-full text-xs text-slate-700">
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 text-slate-500">Smart Export Guarantee (SEG):</td>
+                <td class="font-bold text-right">0.05 / kWh Earned</td>
+              </tr>
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 text-slate-500">VAT Rating (UK Policy):</td>
+                <td class="font-bold text-right text-emerald-600">0% VAT (20% Saved)</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 text-slate-500">Estimated CO2 Saved:</td>
+                <td id="p-co2" class="font-bold text-right text-emerald-600">-- kg/yr</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formal signature & sign off -->
+      <footer class="mt-12 pt-8 border-t border-slate-300 text-[10px] text-slate-400 text-center">
+        <div class="flex justify-between items-center mb-8 px-4">
+          <div class="text-left w-1/3 border-t border-slate-300 pt-2">
+            <p class="font-bold text-slate-700">Prepared By:</p>
+            <p class="mt-4">EcoVolt Solar Appraisal Officer</p>
+          </div>
+          <div class="w-1/3"></div>
+          <div class="text-left w-1/3 border-t border-slate-300 pt-2">
+            <p class="font-bold text-slate-700">Client Sign-off:</p>
+            <p class="mt-4">Date: ________________________</p>
+          </div>
+        </div>
+        <p>This appraisal generates technical estimates based on averages for your region. Solar irradiance, building orientation, and dynamic energy pricing affect ultimate production values. Quote valid for 30 days from generation date.</p>
+      </footer>
+    </section>
+
+    <!-- Load JavaScript Entry Module -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
